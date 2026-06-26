@@ -1,130 +1,146 @@
-# 📋 todo-react-avancado
+# 📋 Todo React Avançado
 
-Aplicação de lista de tarefas desenvolvida com React e recursos avançados da biblioteca, como Context API, Hooks customizados, Memoization e persistência com `localStorage`.
+Aplicação desenvolvida em **React** com o objetivo de praticar conceitos intermediários e avançados da biblioteca, utilizando uma lista de tarefas (To-do List) como projeto de estudo.
 
----
-
-## 🚀 Tecnologias utilizadas
-
-- **React 18** — biblioteca principal de UI
-- **Vite** — bundler e dev server
-- `useState`, `useEffect`, `useReducer`, `useContext`, `useMemo`, `useCallback` — hooks nativos do React
-- `React.memo` — memoization de componentes
-- `localStorage` — persistência dos dados no navegador
+Após a implementação inicial, o projeto passou por uma **refatoração para Styled Components**, substituindo o CSS tradicional por CSS-in-JS e mantendo a lógica da aplicação separada da camada de apresentação.
 
 ---
 
-## 📁 Estrutura de componentes
+## 🚀 Funcionalidades
 
-```
-src/
-├── App.jsx              ← componente raiz (monta o TodoProvider)
-├── context/
-│   └── TodoContext.jsx  ← Context + Reducer + Provider + useTodo()
-├── hooks/
-│   ├── useLocalStorage.js  ← hook customizado para persistência
-│   └── useInput.js         ← hook customizado para controle de input
-└── components/
-    ├── TodoForm.jsx     ← formulário de adição (usa useInput)
-    ├── TodoFilters.jsx  ← filtros de visualização (memo)
-    ├── TodoItem.jsx     ← item individual da lista (memo)
-    ├── TodoList.jsx     ← renderiza a lista filtrada (memo)
-    └── StatsBar.jsx     ← barra de progresso e estatísticas (memo)
-```
+* Adicionar novas tarefas.
+* Marcar tarefas como concluídas.
+* Remover tarefas.
+* Filtrar tarefas:
 
-> **Nota:** o arquivo `TodoApp.jsx` disponibilizado aqui é uma versão single-file com tudo consolidado, ideal para importar diretamente como artefato. Para um projeto real, organize conforme a estrutura acima.
+  * Todas
+  * Pendentes
+  * Concluídas
+* Persistência dos dados utilizando Local Storage.
 
 ---
 
-## ⚙️ Recursos implementados
+## 🛠️ Tecnologias Utilizadas
 
-### Hooks nativos
-| Hook | Uso |
-|---|---|
-| `useState` | estado do filtro ativo e valor do input |
-| `useReducer` | gerenciamento das tarefas (ADD / TOGGLE / REMOVE) |
-| `useEffect` | sincroniza o estado com o `localStorage` |
-| `useContext` | acessa o contexto global em qualquer componente |
-| `useMemo` | recalcula a lista filtrada e as estatísticas apenas quando necessário |
-| `useCallback` | estabiliza referências de funções (addTodo, toggleTodo, removeTodo) |
+* React
+* Vite
+* JavaScript (ES6+)
+* Styled Components
+* Context API
+* Hooks
+* Hooks Customizados
 
-### Hooks customizados
-- **`useLocalStorage(key, initialValue)`** — encapsula toda a lógica de leitura e escrita no `localStorage`, com tratamento de erros de serialização.
-- **`useInput(initialValue)`** — encapsula o estado, o handler `onChange` e a função `reset` de um campo de texto.
+---
+
+## 📚 Conceitos Praticados
+
+### Componentização
+
+Separação da aplicação em componentes reutilizáveis para facilitar a manutenção e organização do código.
+
+### Hooks
+
+Utilização dos principais Hooks do React:
+
+* useState
+* useEffect
+* useContext
+* useReducer
+* useMemo
+* useCallback
+
+### Hooks Customizados
+
+Criação de Hooks para reutilização de lógica:
+
+* useInput
+* useLocalStorage
 
 ### Context API
-- `TodoContext` criado com `createContext`.
-- `TodoProvider` fornece o estado global e as actions para toda a árvore de componentes.
-- Hook `useTodo()` como interface de acesso ao contexto, com guard de uso fora do Provider.
+
+Gerenciamento global do estado da aplicação, evitando o repasse de propriedades (Prop Drilling).
 
 ### Memoization
-- `TodoFilters`, `TodoItem`, `TodoList` e `StatsBar` envolvidos em `React.memo` para evitar re-renders desnecessários.
-- `filteredTodos` e `stats` calculados com `useMemo` — só recalculam quando `todos` ou `filter` mudam.
-- Funções de ação estabilizadas com `useCallback`.
+
+Otimização de renderizações utilizando:
+
+* React.memo
+* useMemo
+* useCallback
+
+### Styled Components
+
+Refatoração completa da interface utilizando CSS-in-JS, permitindo:
+
+* Componentes estilizados.
+* Organização do CSS junto ao componente.
+* Estilos dinâmicos através de props.
+* Maior reutilização dos componentes.
 
 ---
 
-## 🔧 Como rodar localmente
+## 📂 Estrutura do Projeto
 
-### Pré-requisitos
-- [Node.js](https://nodejs.org/) >= 18
-- npm ou yarn
+```text
+src
+│
+├── components
+│   ├── TodoForm.jsx
+│   ├── TodoFilters.jsx
+│   ├── TodoItem.jsx
+│   ├── TodoList.jsx
+│   └── StatsBar.jsx
+│
+├── context
+│   └── TodoContext.jsx
+│
+├── hooks
+│   ├── useInput.js
+│   └── useLocalStorage.js
+│
+├── App.jsx
+├── main.jsx
+└── index.css
+```
 
-### Passo a passo
+---
+
+## ▶️ Como executar o projeto
+
+Clone o repositório:
 
 ```bash
-# 1. Clone o repositório
-git clone https://github.com/seu-usuario/todo-react-avancado.git
-cd todo-react-avancado
+git clone <URL_DO_REPOSITORIO>
+```
 
-# 2. Instale as dependências
+Acesse a pasta:
+
+```bash
+cd todo-react-cssinjs
+```
+
+Instale as dependências:
+
+```bash
 npm install
+```
 
-# 3. Inicie o servidor de desenvolvimento
+Execute o projeto:
+
+```bash
 npm run dev
 ```
 
-Abra [http://localhost:5173](http://localhost:5173) no navegador.
+---
 
-### Criar o projeto do zero (com Vite)
+## 🎯 Objetivo do Projeto
 
-```bash
-npm create vite@latest todo-react-avancado -- --template react
-cd todo-react-avancado
-npm install
-```
+Este projeto foi desenvolvido como prática para consolidar conhecimentos intermediários de React, aplicando conceitos de gerenciamento de estado, reutilização de lógica, otimização de renderização e estilização moderna utilizando Styled Components.
 
-Substitua o conteúdo de `src/App.jsx` pelo código do `TodoApp.jsx` e rode `npm run dev`.
+O foco principal foi compreender como manter a lógica da aplicação desacoplada da camada de apresentação, seguindo uma organização próxima à utilizada em projetos profissionais.
 
 ---
 
-## ✅ Funcionalidades
+## 👨‍💻 Autor
 
-- [x] Adicionar nova tarefa
-- [x] Marcar/desmarcar tarefa como concluída
-- [x] Remover tarefa
-- [x] Filtrar por: todas / pendentes / concluídas
-- [x] Barra de progresso com percentual de conclusão
-- [x] Persistência automática no `localStorage`
-- [x] Layout responsivo (Mobile First)
-
----
-
-## 💡 Dicas de debug
-
-Para validar que a memoization está funcionando, adicione `console.log` no corpo de cada componente:
-
-```jsx
-const TodoItem = memo(function TodoItem({ todo }) {
-  console.log("🔁 render TodoItem:", todo.id);
-  // ...
-});
-```
-
-Ao marcar uma tarefa, apenas o `TodoItem` afetado deve re-renderizar — os demais ficam silenciosos.
-
----
-
-## 📄 Licença
-
-MIT
+Desenvolvido por **Gabriel Costa** como projeto de estudo em React.
